@@ -1,15 +1,17 @@
 # This will being laying out the intro
 
 #possible window?
+import source
 import tkinter as tk
 import sys
 import random
 import timer
+from PyQt5 import QtCore, QtGui, QtWidgets
 from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QLabel,
-                             QVBoxLayout, QProgressBar, QFrame)
-from PyQt5.QtCore import QTimer, Qt
+                             QVBoxLayout, QProgressBar, QFrame, QButtonGroup, QPushButton, )
+from PyQt5.QtCore import QTimer, Qt, QProcess
 from PyQt5.QtGui import QFont
-
+import Gasoline
 
 STYLESHEET = """
 QMainWindow {
@@ -37,7 +39,7 @@ class StartingWindow(QMainWindow):
         self.setStyleSheet(STYLESHEET)
         self.setFixedSize(720, 600)
 
-        time = 0
+        self.time = 0
 
         card = QFrame()
         card.setObjectName("card")
@@ -51,8 +53,11 @@ class StartingWindow(QMainWindow):
 
         self.init = QProgressBar()
         self.init.setRange(0, 100)
-        self.init.setValue(time)
+        self.init.setValue(self.time)
         #self.init.isTextVisible(False)
+
+        self.gas = QtWidgets.QPushButton()
+        
 
         welcome = QLabel()
         welcome.setObjectName("welcome")
@@ -67,7 +72,9 @@ class StartingWindow(QMainWindow):
         card_layout.addSpacing(10)
         card_layout.addWidget(self.init)
         card_layout.addSpacing(8)
+        card_layout.addWidget(self.gas)
         card_layout.addStretch()
+        
 
         layout = QVBoxLayout()
         layout.addStretch
@@ -77,6 +84,26 @@ class StartingWindow(QMainWindow):
         container = QWidget()
         container.setLayout(layout)
         self.setCentralWidget(container)
+
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self.initbar)
+        self.timer.start(100)
+
+        self.button.clicked.connect(self.gasolinestart)
+    def initbar(self):
+        if self.time < 100:
+            self.time = max(0, self.time + 1)
+            self.init.setValue(self.time)
+        elif self.time == 100:
+            self.init.hide
+    def gasolinestart(self):
+        if __name__ == '__main__':
+            Gasoline.MainWindow
+
+
+
+
+            
         
 
         

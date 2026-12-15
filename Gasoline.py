@@ -1,9 +1,10 @@
 import sys
 import random
 from PyQt5.QtWidgets import (QApplication, QMainWindow, QWidget, QLabel,
-                             QVBoxLayout, QProgressBar, QFrame)
-from PyQt5.QtCore import QTimer, Qt
+                             QVBoxLayout, QProgressBar, QFrame, QPushButton)
+from PyQt5.QtCore import QTimer, Qt, QProcess
 from PyQt5.QtGui import QFont
+
 
 STYLESHEET = """
 QMainWindow {
@@ -60,6 +61,8 @@ class MainWindow(QMainWindow):
         card = QFrame()
         card.setObjectName("card")
         card.setFixedSize(280, 220)
+
+        self.button = QPushButton
 
         self.title_label = QLabel("FUEL LEVEL")
         self.title_label.setObjectName("title")
@@ -135,4 +138,3 @@ if __name__ == "__main__":
     window = MainWindow()
     window.show()
     app.exec()
-app.exec()
