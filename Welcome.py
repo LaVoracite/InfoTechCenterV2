@@ -89,7 +89,7 @@ class StartingWindow(QMainWindow):
         self.timer.timeout.connect(self.initbar)
         self.timer.start(100)
 
-        self.button.clicked.connect(self.gasolinestart)
+        self.gas.clicked.connect(self.gasolinestart)
     def initbar(self):
         if self.time < 100:
             self.time = max(0, self.time + 1)
